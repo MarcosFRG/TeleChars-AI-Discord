@@ -12,7 +12,7 @@ const BOTS = botsConfig.map(bot => ({
   presence: bot.presence || null
 })).filter(b => b.token);
 
-const API_URL = 'http://92.119.165.177:6213';
+const API_URL = 'http://109.234.74.169:6213';
 const API_URL_BASE = `${API_URL}/api`;
 const INFO_URL_BASE = `${API_URL}/info`;
 
@@ -287,7 +287,7 @@ async function updateCommands(client, username) {
 function createClient(token, username, presence) {
   const client = new ShardClient(token, {
     gateway: { intents: 33280 | 4096 },
-    cache: { messages: { limit: 0 }, users: { limit: 0 }, members: { limit: 0 }, guilds: { limit: 0 }, channels: { limit: 0 }, emojis: { limit: 0 }, roles: { limit: 0 }, voiceStates: { limit: 0 } }
+    cache: { messages: { limit: 0 }, users: { limit: 0 }, members: { limit: 0 }, guilds: { limit: 0 }, channels: { limit: 0 }, emojis: { limit: 0 }, roles: { limit: 0 }, voiceStates: { limit: 0 }, presences: { limit: 0 }, typing: { limit: 0 }, reactions: { limit: 0 }, stageInstances: { limit: 0 }, applicationCommands: { limit: 0 } }
   });
 
   let commandsInterval = null;
